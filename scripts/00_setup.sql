@@ -27,11 +27,10 @@ GRANT UNLIMITED TABLESPACE TO admin_ecommerce;
 
 -- 4. Accorder les privilèges d'audit et de base de données
 GRANT AUDIT SYSTEM TO admin_ecommerce;
-GRANT EXECUTE ON DBMS_XPLAN TO admin_ecommerce;
 
 -- Message de confirmation
 PROMPT ========================================
-PROMPT Tablespace et utilisateur créés avec succès
-PROMPT Utilisateur: admin_ecommerce
-PROMPT Tablespace: tbs_ecommerce
+PROMPT Tablespace et utilisateur crees avec succes
+PROMPT Utilisateur - admin_ecommerce
+PROMPT Tablespace - tbs_ecommerce
 PROMPT ========================================

@@ -16,13 +16,18 @@ PROMPT
 -- ============================================================================
 -- 1. DÉSACTIVATION DES TRIGGERS
 -- ============================================================================
-ALTER TRIGGER admin_ecommerce.trg_prevent_negative_stock DISABLE;
-ALTER TRIGGER admin_ecommerce.trg_audit_produits DISABLE;
-ALTER TRIGGER admin_ecommerce.trg_update_date_modification_produits DISABLE;
-ALTER TRIGGER admin_ecommerce.trg_update_date_modification_commandes DISABLE;
-ALTER TRIGGER admin_ecommerce.trg_audit_commandes DISABLE;
-
-PROMPT ✓ Triggers désactivés;
+BEGIN
+  EXECUTE IMMEDIATE 'ALTER TRIGGER admin_ecommerce.trg_prevent_negative_stock DISABLE';
+  EXECUTE IMMEDIATE 'ALTER TRIGGER admin_ecommerce.trg_audit_produits DISABLE';
+  EXECUTE IMMEDIATE 'ALTER TRIGGER admin_ecommerce.trg_update_date_modification_produits DISABLE';
+  EXECUTE IMMEDIATE 'ALTER TRIGGER admin_ecommerce.trg_update_date_modification_commandes DISABLE';
+  EXECUTE IMMEDIATE 'ALTER TRIGGER admin_ecommerce.trg_audit_commandes DISABLE';
+  DBMS_OUTPUT.PUT_LINE('✓ Triggers désactivés');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ Triggers ne sont pas encore créés ou déjà désactivés');
+END;
+/
 
 -- ============================================================================
 -- 2. SUPPRESSION DES TRIGGERS
@@ -229,7 +234,27 @@ END;
 /
 
 -- ============================================================================
--- 10. SUPPRESSION DES TABLES (ordre inverse de création)
+-- 10. DÉSACTIVATION DE L'AUDIT (À faire AVANT de supprimer les tables)
+-- ============================================================================
+BEGIN
+  -- Ignorer les erreurs si l'audit n'était pas activé ou tables déjà absentes
+  EXECUTE IMMEDIATE 'NOAUDIT UPDATE, DELETE ON admin_ecommerce.PRODUITS';
+  EXECUTE IMMEDIATE 'NOAUDIT INSERT ON admin_ecommerce.PRODUITS';
+  EXECUTE IMMEDIATE 'NOAUDIT UPDATE, DELETE ON admin_ecommerce.COMMANDES';
+  EXECUTE IMMEDIATE 'NOAUDIT INSERT ON admin_ecommerce.COMMANDES';
+  EXECUTE IMMEDIATE 'NOAUDIT UPDATE, DELETE ON admin_ecommerce.CLIENTS';
+  EXECUTE IMMEDIATE 'NOAUDIT INSERT ON admin_ecommerce.CLIENTS';
+  EXECUTE IMMEDIATE 'NOAUDIT INSERT, DELETE ON admin_ecommerce.LIGNES_COMMANDE';
+  EXECUTE IMMEDIATE 'NOAUDIT CREATE SESSION';
+  DBMS_OUTPUT.PUT_LINE('✓ Audit désactivé');
+EXCEPTION
+  WHEN OTHERS THEN
+    NULL; -- On ignore les erreurs ici pour que le script de nettoyage continue
+END;
+/
+
+-- ============================================================================
+-- 11. SUPPRESSION DES TABLES (ordre inverse de création)
 -- ============================================================================
 BEGIN
   -- Supprimer d'abord les tables avec clés étrangères
@@ -287,11 +312,11 @@ END;
 /
 
 BEGIN
-  EXECUTE IMMEDIATE 'DROP TABLE admin_ecommerce.ROLES';
-  DBMS_OUTPUT.PUT_LINE('✓ Table ROLES supprimée');
+  EXECUTE IMMEDIATE 'DROP TABLE admin_ecommerce.ROOLES';
+  DBMS_OUTPUT.PUT_LINE('✓ Table ROOLES supprimée');
 EXCEPTION
   WHEN OTHERS THEN
-    DBMS_OUTPUT.PUT_LINE('⚠ ROLES: ' || SQLERRM);
+    DBMS_OUTPUT.PUT_LINE('⚠ ROOLES: ' || SQLERRM);
 END;
 /
 
@@ -312,20 +337,6 @@ EXCEPTION
     DBMS_OUTPUT.PUT_LINE('⚠ AUDIT_LOG: ' || SQLERRM);
 END;
 /
-
--- ============================================================================
--- 11. DÉSACTIVATION DE L'AUDIT
--- ============================================================================
-NOAUDIT UPDATE, DELETE ON admin_ecommerce.PRODUITS;
-NOAUDIT INSERT ON admin_ecommerce.PRODUITS;
-NOAUDIT UPDATE, DELETE ON admin_ecommerce.COMMANDES;
-NOAUDIT INSERT ON admin_ecommerce.COMMANDES;
-NOAUDIT UPDATE, DELETE ON admin_ecommerce.CLIENTS;
-NOAUDIT INSERT ON admin_ecommerce.CLIENTS;
-NOAUDIT INSERT, DELETE ON admin_ecommerce.LIGNES_COMMANDE;
-NOAUDIT CREATE SESSION;
-
-PROMPT Audit desactive;
 
 -- ============================================================================
 -- 12. SUPPRESSION DES RÔLES

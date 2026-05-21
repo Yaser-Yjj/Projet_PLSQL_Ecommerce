@@ -6,13 +6,13 @@
 -- ============================================================================
 -- 1. INSERTION DES RÔLES
 -- ============================================================================
-INSERT INTO ROLES (id_role, nom_role, description, date_creation)
+INSERT INTO ROOLES (id_role, nom_role, description, date_creation)
 VALUES (seq_roles.NEXTVAL, 'Admin', 'Administrateur système', SYSDATE);
 
-INSERT INTO ROLES (id_role, nom_role, description, date_creation)
+INSERT INTO ROOLES (id_role, nom_role, description, date_creation)
 VALUES (seq_roles.NEXTVAL, 'Client', 'Client standard e-commerce', SYSDATE);
 
-INSERT INTO ROLES (id_role, nom_role, description, date_creation)
+INSERT INTO ROOLES (id_role, nom_role, description, date_creation)
 VALUES (seq_roles.NEXTVAL, 'Gestionnaire Stock', 'Responsable gestion stock', SYSDATE);
 
 COMMIT;

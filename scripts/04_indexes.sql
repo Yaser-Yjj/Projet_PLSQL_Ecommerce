@@ -93,7 +93,7 @@ BEGIN
   DBMS_STATS.GATHER_TABLE_STATS('admin_ecommerce', 'LIGNES_COMMANDE');
   DBMS_STATS.GATHER_TABLE_STATS('admin_ecommerce', 'CATEGORIES');
   DBMS_STATS.GATHER_TABLE_STATS('admin_ecommerce', 'STATUTS');
-  DBMS_STATS.GATHER_TABLE_STATS('admin_ecommerce', 'ROLES');
+  DBMS_STATS.GATHER_TABLE_STATS('admin_ecommerce', 'ROOLES');
 END;
 /
 

@@ -24,7 +24,7 @@ Plateforme e-commerce complète développée en **Oracle PL/SQL** dans le domain
 │                     ARCHITECTURE BD                         │
 ├─────────────────────────────────────────────────────────────┤
 │
-│  ROLES ──┐
+│  ROOLES ──┐
 │          │ 1:N
 │          └──> CLIENTS <──┐
 │                  │       │
@@ -48,7 +48,7 @@ Plateforme e-commerce complète développée en **Oracle PL/SQL** dans le domain
 
 | Table | Rôle | Enregistrements |
 |-------|------|-----------------|
-| **ROLES** | Gestion des rôles (Admin, Client, Gestionnaire) | 3 |
+| **ROOLES** | Gestion des rôles (Admin, Client, Gestionnaire) | 3 |
 | **CLIENTS** | Profil des clients e-commerce | 25+ |
 | **CATEGORIES** | Catégories de produits électroniques | 5 |
 | **PRODUITS** | Catalogue électronique complet | 20 |
@@ -338,7 +338,7 @@ CONNECT admin_ecommerce/admin_ecommerce@ORCL;
 
 **Résultat :**
 ```
-✓ 9 tables créées (ROLES, CLIENTS, CATEGORIES, PRODUITS, etc.)
+✓ 9 tables créées (ROOLES, CLIENTS, CATEGORIES, PRODUITS, etc.)
 ✓ Contraintes PK/FK/CHECK appliquées
 ✓ Index de clés étrangères créés
 ```

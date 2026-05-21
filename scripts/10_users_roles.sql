@@ -140,7 +140,7 @@ PROMPT ========================================
 PROMPT CONFIGURATION TERMINEE
 PROMPT ========================================
 PROMPT
-PROMPT ROLES CREES:
+PROMPT ROOLES CREES:
 PROMPT   1. gestionnaire_stock
 PROMPT      - SELECT, UPDATE, DELETE sur PRODUITS
 PROMPT      - SELECT sur CATEGORIES, STATUTS

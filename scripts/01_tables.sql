@@ -7,9 +7,93 @@
 -- CONNECT admin_ecommerce/admin_ecommerce;
 
 -- ============================================================================
--- 1. TABLE ROLES - Gestion des rôles utilisateur
+-- DROP DES TABLES EXISTANTES (si présentes)
 -- ============================================================================
-CREATE TABLE ROLES (
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE LIGNES_COMMANDE CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ LIGNES_COMMANDE supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ LIGNES_COMMANDE: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE COMMANDES CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ COMMANDES supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ COMMANDES: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE PRODUITS CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ PRODUITS supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ PRODUITS: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE CLIENTS CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ CLIENTS supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ CLIENTS: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE CATEGORIES CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ CATEGORIES supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ CATEGORIES: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE STATUTS CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ STATUTS supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ STATUTS: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE ROOLES CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ ROOLES supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ ROOLES: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE ERROR_LOG CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ ERROR_LOG supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ ERROR_LOG: ' || SQLERRM);
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE AUDIT_LOG CASCADE CONSTRAINTS';
+  DBMS_OUTPUT.PUT_LINE('✓ AUDIT_LOG supprimée');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('ℹ AUDIT_LOG: ' || SQLERRM);
+END;
+/
+
+-- ============================================================================
+-- 1. TABLE ROOLES - Gestion des rôles utilisateur
+-- ============================================================================
+CREATE TABLE ROOLES (
   id_role NUMBER PRIMARY KEY,
   nom_role VARCHAR2(50) NOT NULL UNIQUE,
   description VARCHAR2(255),
@@ -17,10 +101,10 @@ CREATE TABLE ROLES (
   CONSTRAINT chk_nom_role CHECK (TRIM(nom_role) IS NOT NULL)
 );
 
-COMMENT ON TABLE ROLES IS 'Table de gestion des rôles utilisateur (Admin, Client, Gestionnaire)';
-COMMENT ON COLUMN ROLES.id_role IS 'Identifiant unique du rôle';
-COMMENT ON COLUMN ROLES.nom_role IS 'Nom du rôle (Admin, Client, Gestionnaire_Stock)';
-COMMENT ON COLUMN ROLES.description IS 'Description des responsabilités du rôle';
+COMMENT ON TABLE ROOLES IS 'Table de gestion des rôles utilisateur (Admin, Client, Gestionnaire)';
+COMMENT ON COLUMN ROOLES.id_role IS 'Identifiant unique du rôle';
+COMMENT ON COLUMN ROOLES.nom_role IS 'Nom du rôle (Admin, Client, Gestionnaire_Stock)';
+COMMENT ON COLUMN ROOLES.description IS 'Description des responsabilités du rôle';
 
 -- ============================================================================
 -- 2. TABLE CLIENTS - Gestion des clients
@@ -38,7 +122,7 @@ CREATE TABLE CLIENTS (
   pays VARCHAR2(100) DEFAULT 'Maroc',
   id_role NUMBER NOT NULL,
   actif NUMBER(1) DEFAULT 1,
-  CONSTRAINT fk_client_role FOREIGN KEY (id_role) REFERENCES ROLES(id_role),
+  CONSTRAINT fk_client_role FOREIGN KEY (id_role) REFERENCES ROOLES(id_role),
   CONSTRAINT chk_email_format CHECK (email LIKE '%@%.%'),
   CONSTRAINT chk_actif CHECK (actif IN (0, 1))
 );
@@ -209,18 +293,25 @@ COMMENT ON COLUMN AUDIT_LOG.nouvelle_valeur IS 'Valeur après modification';
 -- CRÉATION DES INDICES
 -- ============================================================================
 
--- Index sur les clés étrangères pour optimiser les jointures
-CREATE INDEX idx_clients_role ON CLIENTS(id_role);
-CREATE INDEX idx_produits_categorie ON PRODUITS(id_categorie);
-CREATE INDEX idx_commandes_client ON COMMANDES(id_client);
-CREATE INDEX idx_commandes_statut ON COMMANDES(id_statut);
-CREATE INDEX idx_lignes_commande ON LIGNES_COMMANDE(id_commande);
-CREATE INDEX idx_lignes_produit ON LIGNES_COMMANDE(id_produit);
+BEGIN
+  -- Index sur les clés étrangères pour optimiser les jointures
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_clients_role ON CLIENTS(id_role)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_produits_categorie ON PRODUITS(id_categorie)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_commandes_client ON COMMANDES(id_client)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_commandes_statut ON COMMANDES(id_statut)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_lignes_commande ON LIGNES_COMMANDE(id_commande)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_lignes_produit ON LIGNES_COMMANDE(id_produit)';
 
--- Index sur les colonnes de recherche fréquente
-CREATE INDEX idx_clients_email ON CLIENTS(email);
-CREATE INDEX idx_produits_nom ON PRODUITS(nom_produit);
-CREATE INDEX idx_produits_marque ON PRODUITS(marque);
+  -- Index sur les colonnes de recherche fréquente
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_clients_email ON CLIENTS(email)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_produits_nom ON PRODUITS(nom_produit)';
+  EXECUTE IMMEDIATE 'CREATE INDEX idx_produits_marque ON PRODUITS(marque)';
+  DBMS_OUTPUT.PUT_LINE('✓ Indices créés');
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('⚠ Erreur lors de la création des indices: ' || SQLERRM);
+END;
+/
 
 -- ============================================================================
 -- AFFICHAGE DE LA CONFIRMATION
@@ -229,7 +320,7 @@ PROMPT ========================================
 PROMPT Toutes les tables ont été créées avec succès
 PROMPT ========================================
 PROMPT Tables créées:
-PROMPT - ROLES
+PROMPT - ROOLES
 PROMPT - CLIENTS
 PROMPT - CATEGORIES
 PROMPT - PRODUITS

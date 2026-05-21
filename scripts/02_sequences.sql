@@ -3,7 +3,7 @@
 -- Création des séquences pour l'auto-génération des identifiants
 -- ============================================================================
 
--- 1. SÉQUENCE POUR LA TABLE ROLES
+-- 1. SÉQUENCE POUR LA TABLE ROOLES
 CREATE SEQUENCE seq_roles
   START WITH 1
   INCREMENT BY 1
