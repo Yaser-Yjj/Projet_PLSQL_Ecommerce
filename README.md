@@ -595,7 +595,7 @@ Projet-EFM/
 
 ## 📞 Contacts et support
 
-- **Équipe:** 3-4 étudiants
+- **Équipe:** Yasser YJJOU - Achraf BENSLIMANE
 - **Encadrant:** Prof. Yasser EL MADANI EL ALAMI
 - **Module:** Bases de Données Avancées - CI1
 - **Année:** 2025-2026
